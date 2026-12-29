@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "convex": "^1.52.0"
+  },
+  "description": "Real-time public board of free-tier offers \u2014 Convex + Sentry, Build Break Week 3",
+  "name": "free-tier-radar",
+  "private": true,
+  "scripts": {
+    "deploy": "convex deploy",
+    "dev": "convex dev"
+  },
+  "version": "0.1.0"
+}

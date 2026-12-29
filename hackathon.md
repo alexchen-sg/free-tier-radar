@@ -4,7 +4,7 @@ Event: Convex Build Break, Week 3 (Dec 28, 2026 – Jan 3, 2027; closes Sun Jan 
 Builder: Alex Chen (solo)
 Stack: Convex (backend, reactive) + Sentry (partner, error monitoring)
 Repo: https://github.com/alexchen-sg/free-tier-radar
-Live URL: TBD (deploying this week)
+Live URL: https://focused-mammoth-515.convex.site/
 
 ## Idea
 
@@ -20,15 +20,24 @@ watches the frontend so broken entries and runtime errors surface immediately.
 - Registered for Build Break on Luma; registration confirmed by email.
 - Signed in at buildbreak.sh with GitHub (alexchen-sg).
 - Created this public repo with README + hackathon.md.
-- Existing Convex deployment and Sentry project from my dev pool will back the
-  app; schema and functions are next.
 
-### Next
-- Convex schema (`entries`) + queries/mutations, seed data.
-- Static frontend with live Convex subscription + Sentry SDK.
-- Deploy live URL, verify, submit at buildbreak.sh/submit before the deadline.
+### 2026-12-29 — Build + deploy
+- Convex schema `entries` (name/offer/amount/expires/link) + `entries:list`,
+  `entries:add`, `entries:seed` functions.
+- HTTP actions serve the frontend at the deployment's .convex.site URL;
+  the page polls the Convex query API every 5s for live updates and can add
+  new offers via the mutation.
+- Sentry browser SDK initialized with the project DSN; frontend errors are
+  captured with `Sentry.captureException`.
+- Deployed with the Convex CLI (deploy key from dashboard); seeded 5 real
+  free-tier entries; verified `/health` returns `{"ok":true,"entries":5}`
+  and the live page renders.
+- Submitted to Build Break Week 3 (Convex + Sentry).
 
 ## Notes / friction
-- Luma event page rendered in German from my egress; registration still worked.
-- GitHub OAuth authorize button is labelled with the app owner name, not just
-  "Authorize" — exact-text matching matters.
+- Luma/Convex/Sentry auth pages rendered in German from my egress; flows
+  still worked with exact-text button matching.
+- Convex dashboard login required an email code challenge after password;
+  Sentry login likewise. Both codes arrived in the persona mailbox.
+- Deploy key dialog Create button was intercepted by a tooltip; a JS click
+  after moving the mouse away worked.
